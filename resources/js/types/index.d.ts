@@ -1,0 +1,69 @@
+import { InertiaLinkProps } from '@inertiajs/vue3';
+import type { LucideIcon } from 'lucide-vue-next';
+
+export interface Auth {
+    user: User;
+}
+
+export interface BreadcrumbItem {
+    title: string;
+    href: string;
+}
+
+export interface NavItem {
+    title: string;
+    href: NonNullable<InertiaLinkProps['href']>;
+    icon?: LucideIcon;
+    isActive?: boolean;
+}
+
+export type AppPageProps<
+    T extends Record<string, unknown> = Record<string, unknown>,
+> = T & {
+    name: string;
+    quote: { message: string; author: string };
+    auth: Auth;
+    sidebarOpen: boolean;
+};
+
+export interface User {
+    id: number;
+    name: string;
+    email: string;
+    avatar?: string;
+    email_verified_at: string | null;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface Client {
+    id: number;
+    name: string;
+    last_name: string;
+    dni: string;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface Room {
+    id: number;
+    number: string;
+    status: string;
+    type: string;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface Reservation {
+    id: number;
+    start_date: string;
+    end_date: string;
+    total: string;
+    is_paid: boolean;
+    client: Client;
+    room: Room;
+    created_at: string;
+    updated_at: string;
+}
+
+export type BreadcrumbItemType = BreadcrumbItem;

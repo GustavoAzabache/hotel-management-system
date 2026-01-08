@@ -1,0 +1,121 @@
+<script setup lang="ts">
+    import AppLayout from '@/layouts/AppLayout.vue';
+    import { AppPageProps, Reservation } from '@/types';
+    import { useForm, usePage } from '@inertiajs/vue3';
+    import { Label } from '@/components/ui/label';
+    import { Input } from '@/components/ui/input';
+    import { Button } from '@/components/ui/button';
+import { computed } from 'vue';
+
+    type ReservationsPageProps = {
+        reservation: {
+            data: Reservation
+        }
+    }
+
+    const page = usePage<AppPageProps<ReservationsPageProps>>();
+    const reservation = page.props.reservation.data;
+    const reservationError = computed(() => page.props.errors.reservationUpdate);
+
+    const form = useForm({
+        reservation: {
+            start_date: reservation.start_date,
+            end_date: reservation.end_date,
+            room: reservation.room.number,
+        },
+        client: {
+            dni: reservation.client.dni,
+            name: reservation.client.name,
+            last_name: reservation.client.last_name,
+        }
+    });
+
+    const submit = () => {
+        form.put(`/reservations/${reservation.id}`)
+    }
+
+    const breadcrumbs = [
+        { title: 'Reservations', href: '/reservations' },
+        { title: 'Edit Reservation', href: '' },
+    ]
+
+</script>
+
+<template>
+    <AppLayout :breadcrumbs="breadcrumbs">
+        <h1 class="scroll-m-20 text-4xl font-extrabold tracking-tight text-balance mb-6">
+            Edit Reservation
+        </h1>
+
+        <p v-if="reservationError" class="text-red-500">
+            {{ reservationError }}
+        </p>
+
+        <form @submit.prevent="submit" class="max-w-3xl space-y-8">
+
+            <section class="rounded-lg border bg-card p-6 space-y-4">
+                <h3 class="scroll-m-20 text-2xl font-semibold tracking-tight">
+                    Reservation Information
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="space-y-2">
+                        <Label for="start_date">Start Date</Label>
+                        <Input id="start_date" type="date"
+                            v-model="form.reservation.start_date"
+                        />
+                    </div>
+                
+                    <div class="space-y-2">
+                        <Label for="end_date">End Date</Label>
+                        <Input id="end_date" type="date"
+                            v-model="form.reservation.end_date"
+                        />
+                    </div>
+
+                    <div class="space-y-2">
+                        <Label for="room">Room</Label>
+                        <Input id="room" type="text"
+                            v-model="form.reservation.room"
+                        />
+                    </div>
+                </div>
+            </section>
+
+            <section class="rounded-lg border bg-card p-6 space-y-4">
+                <h3 class="scroll-m-20 text-2xl font-semibold tracking-tight">
+                    Client Information
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="space-y-2">
+                        <Label for="dni">DNI</Label>
+                        <Input id="dni" type="text"
+                            v-model="form.client.dni"
+                        />
+                    </div>
+
+                    <div class="space-y-2">
+                        <Label for="name">Nombre</Label>
+                        <Input id="name" type="text"
+                            v-model="form.client.name"
+                        />
+                    </div>
+
+                    <div class="space-y-2">
+                        <Label for="last_name">Last Name</Label>
+                        <Input id="last_name" type="text"
+                            v-model="form.client.last_name"
+                        />
+                    </div>
+                </div>
+            </section>
+
+            <div class="flex justify-end">
+                <Button type="submit" class="px-8">
+                    Update Reservation
+                </Button>
+            </div>
+        </form>
+    </AppLayout>
+</template>
